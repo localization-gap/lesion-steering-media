@@ -65,7 +65,9 @@ SHA256: `ccddc0ff533443869680c9c1305ad84e1125e10e597e9af02677e9024885295c`
 
 ## Citation
 
-*To be added upon acceptance.*
+*This paper is currently under anonymous review at 
+Medical Image Analysis (Elsevier). Citation information 
+will be added upon acceptance.*
 
 ---
 
