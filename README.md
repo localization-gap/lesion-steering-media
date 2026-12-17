@@ -13,7 +13,7 @@ notebooks for the paper:
 > Not Produce Spatially Meaningful Edits in Medical Imaging**  
 > *Submitted to Medical Image Analysis, 2026*
 
-![Graphical Abstract](figures/graphical_abstract.jpg)
+![Graphical Abstract](graphical_abstract.jpg)
 
 ---
 
