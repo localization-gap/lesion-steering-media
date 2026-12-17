@@ -2,7 +2,7 @@
 ## Why Representation-Space Control Does Not Produce Spatially Meaningful Edits in Medical Imaging
 
 <p align="center">
-  <img src="figures/graphical_abstract.jpg" width="95%" alt="Graphical Abstract">
+  <img src="pipeline.jpg" width="95%" alt="Architecture Model">
 </p>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -19,7 +19,7 @@
 ## 🖼️ Graphical Abstract
 
 <p align="center">
-  <img src="figures/graphical_abstract.jpg" width="95%" alt="Graphical Abstract">
+  <img src="graphical_abstract.jpg" width="95%" alt="Graphical Abstract">
 </p>
 
 Left to right: **(1)** Representation-space steering pipeline with frozen foundation model (DINOv2 / BiomedCLIP) → **(2)** The localization–magnitude trade-off: unconstrained steering achieves large shift (Δcos=+0.017) but produces diffuse artifacts; ROI-constrained steering is spatially precise but shift collapses (Δcos=+0.0054) → **(3)** Key empirical findings: capacity ablation, external validation (CMMD/MIAS), downstream classification null result.
