@@ -31,13 +31,13 @@ Left to right: **(1)** Representation-space steering pipeline with frozen founda
 **Instructions:**
 
 1. Open the official interactive notebook via Google Colab:  
-   [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/localization-gap/lesion-steering-media/blob/main/notebooks/lesion_steering_main.ipynb)
+<!-- [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/localization-gap/lesion-steering-media/blob/main/notebooks/lesion_steering_main.ipynb) -->
 
-2. Mount your Google Drive and set the `PROJECT_ROOT` path.
+3. Mount your Google Drive and set the `PROJECT_ROOT` path.
 
-3. Set Hardware Accelerator to **T4 GPU** (`Runtime → Change runtime type`).
+4. Set Hardware Accelerator to **T4 GPU** (`Runtime → Change runtime type`).
 
-4. Click **`Runtime → Run All`**.
+5. Click **`Runtime → Run All`**.
 
 > **📝 Note:** All experiments use seeds `{42, 7, 13, 99, 2024}` for multi-run reproducibility. The frozen patient-safe CBIS-DDSM split (`frozen_experimental_split_v1.csv`, SHA256: `ccddc0ff...295c`) ensures zero patient overlap between train and test partitions.
 
