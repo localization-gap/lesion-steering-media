@@ -28,18 +28,22 @@ Left to right: **(1)** Representation-space steering pipeline with frozen founda
 
 ## ⚡ Reproducibility
 
-**Instructions:**
+Pre-trained model checkpoints are available in `checkpoints/`:
 
-1. Open the official interactive notebook via Google Colab:  
-<!-- [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/localization-gap/lesion-steering-media/blob/main/notebooks/lesion_steering_main.ipynb) -->
+| Model | File |
+|---|---|
+| Malignant-centroid steering | `malignant_steering_model_v1.pt` |
+| Subtlety-centroid steering | `subtlety_steering_model_v1.pt` |
+| ROI-masked steering (BiomedCLIP) | `masked_biomed_steering_model_v1.pt` |
+| MIAS external validation | `mias_steering_model_v1.pt` |
+| CMMD external validation | `cmmd_steering_model_v1.pt` |
+| Steering audit log | `malignant_steering_audit_v1.json` |
 
-3. Mount your Google Drive and set the `PROJECT_ROOT` path.
+Analysis code and Colab notebooks will be added upon acceptance.
 
-4. Set Hardware Accelerator to **T4 GPU** (`Runtime → Change runtime type`).
-
-5. Click **`Runtime → Run All`**.
-
-> **📝 Note:** All experiments use seeds `{42, 7, 13, 99, 2024}` for multi-run reproducibility. The frozen patient-safe CBIS-DDSM split (`frozen_experimental_split_v1.csv`, SHA256: `ccddc0ff...295c`) ensures zero patient overlap between train and test partitions.
+> **📝 Note:** All experiments use seeds `{42, 7, 13, 99, 2024}`.
+> The frozen patient-safe CBIS-DDSM split (`frozen_experimental_split_v1.csv`,
+> SHA256: `ccddc0ff...295c`) ensures zero patient overlap between partitions.
 
 ---
 
