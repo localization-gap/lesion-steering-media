@@ -1,0 +1,32 @@
+{
+  "model": "malignant_centroid_steering_v1",
+  "architecture": "3-layer CNN residual (32ch), L_inf pixel budget=0.15",
+  "loss": "cosine_target + 0.05*context_mse + 1.0*budget_L1",
+  "training_epochs": 10,
+  "training_samples": 500,
+  "training_loss_curve": [
+    0.5509,
+    0.5098,
+    0.4956,
+    0.4891,
+    0.4855,
+    0.4755,
+    0.4637,
+    0.4631,
+    0.4546,
+    0.4468
+  ],
+  "eval_set": "held-out test split, benign lesions, N=210",
+  "cosine_sim_before_mean": 0.4082155415344806,
+  "cosine_sim_before_std": 0.13486110365117315,
+  "cosine_sim_after_mean": 0.5707579612022354,
+  "cosine_sim_after_std": 0.09575116270169469,
+  "mean_increase": 0.16254241966775484,
+  "wilcoxon_p": 3.2972260929141066e-36,
+  "n_increased": 210,
+  "n_total": 210,
+  "pixel_budget_cap": 0.15,
+  "pixel_linf_mean": 0.0806895511597395,
+  "pixel_linf_max": 0.1404694765806198,
+  "context_stability_cosine_mean": 0.8938873672485351
+}
