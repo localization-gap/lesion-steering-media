@@ -43,7 +43,7 @@ Analysis code and Colab notebooks will be added upon acceptance.
 
 > **📝 Note:** All experiments use seeds `{42, 7, 13, 99, 2024}`.
 > The frozen patient-safe CBIS-DDSM split (`frozen_experimental_split_v1.csv`,
-> SHA256: `ccddc0ff...295c`) ensures zero patient overlap between partitions.
+> SHA256: `ccddc0ff533443869680c9c1305ad84e1125e10e597e9af02677e9024885295c`) ensures zero patient overlap between partitions.
 
 ---
 
