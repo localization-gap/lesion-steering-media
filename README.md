@@ -1,28 +1,18 @@
 # The Localization Gap
-## Why Representation-Space Control Does Not Produce Spatially Meaningful Edits in Medical Imaging
+## Structural Limits of Representation-Space Control in Medical Image Synthesis
 
 <p align="center">
   <img src="pipeline.jpg" width="95%" alt="Architecture Model">
 </p>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://shields.io)](https://opensource.org/licenses/MIT)
+[![Python 3.8+](https://shields.io)](https://www.python.org/downloads/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-%23EE4C2C.svg?style=flat&logo=PyTorch&logoColor=white)](https://pytorch.org/)
 [![Paper](https://img.shields.io/badge/Paper-Medical%20Image%20Analysis%20%28Under%20Review%29-green.svg?style=flat-square)](#)
 
 > **Official Code Repository for the paper:**  
-> *"The Localization Gap: Why Representation-Space Control Does Not Produce Spatially Meaningful Edits in Medical Imaging"*  
-> Submitted to **Medical Image Analysis** (Elsevier, Q1, IF ~15)
-
----
-
-## 🖼️ Graphical Abstract
-
-<p align="center">
-  <img src="graphical_abstract.jpg" width="95%" alt="Graphical Abstract">
-</p>
-
-Left to right: **(1)** Representation-space steering pipeline with frozen foundation model (DINOv2 / BiomedCLIP) → **(2)** The localization–magnitude trade-off: unconstrained steering achieves large shift (Δcos=+0.017) but produces diffuse artifacts; ROI-constrained steering is spatially precise but shift collapses (Δcos=+0.0054) → **(3)** Key empirical findings: capacity ablation, external validation (CMMD/MIAS), downstream classification null result.
+> *"The Localization Gap: Structural Limits of Representation-Space Control in Medical Image Synthesis"*  
+> Submitted to **Medical Image Analysis** (Elsevier)
 
 ---
 
@@ -53,19 +43,20 @@ This repository addresses a fundamental question in medical image synthesis:
 
 > *Can a frozen foundation-model representation serve as a write-side signal for spatially localized image transformation?*
 
-We study this using a **frozen DINOv2-small backbone** to steer mammography lesion images toward representation-space targets through a lightweight 3-layer CNN transformation driven solely by backbone gradients.
+We study this across **general-purpose (DINOv2), biomedical vision–language (BiomedCLIP), and mammography-specific (Mammo-CLIP)** frozen backbones to steer mammography lesion images toward representation-space targets through a lightweight 3-layer CNN transformation driven solely by backbone gradients.
 
 **Key numbers:**
 
 | Metric | Value |
 |:---|:---|
-| Backbone | DINOv2-small (ViT-S/14, 22M params, 0 trainable) |
+| Primary Backbone | DINOv2-small (ViT-S/14, 22M params, 0 trainable) |
+| Additional Backbones | BiomedCLIP (ViT-B/16), Mammo-CLIP |
 | Transformation | 3-layer CNN, 32 channels, 11,011 params |
 | Pixel budget (L∞) | 0.15 |
-| Primary dataset | CBIS-DDSM (3,568 records, 1,566 patients) |
-| Training seeds | 5 independent runs {42, 7, 13, 99, 2024} |
-| Unconstrained shift | Δcos = +0.163 (100% directional consistency) |
-| ROI-constrained shift | Δcos = +0.014 (68.6% directional consistency) |
+| Primary dataset | CBIS-DDSM (3,568 records, 1,566 patients; 31 overlapping patients resolved) |
+| Training seeds | 5 independent runs `{42, 7, 13, 99, 2024}` |
+| Unconstrained shift (DINOv2, single run) | Δcos = +0.163 (100% directional consistency) |
+| ROI-constrained shift (BiomedCLIP) | Δcos = +0.014 (68.6% directional consistency) |
 
 ---
 
@@ -73,12 +64,12 @@ We study this using a **frozen DINOv2-small backbone** to steer mammography lesi
 
 | Experiment | Result |
 |:---|:---|
-| Unconstrained steering (CBIS-DDSM) | Δcos = +0.163, p < 10⁻¹⁰, 100% improved |
-| Multi-run reproducibility (N=5 seeds) | Δcos = +0.017 ± 0.014, p = 0.003 ± 0.004 |
-| ROI vs. Random-mask control | +0.0054 vs. +0.0059 (indistinguishable, p > 0.05) |
-| External validation — CMMD | Δcos = +0.009, p = 3.7×10⁻⁵ (partial shift) |
-| External validation — MIAS | p = 0.377 (n=23, power 7.1%) |
-| Downstream classification (AUC) | 0.705 → 0.700 (null result) |
+| Unconstrained steering (CBIS-DDSM, DINOv2) | Δcos = +0.163, p < 10⁻¹⁰, 100% improved |
+| Multi-run reproducibility (N=5 seeds, DINOv2) | Δcos = +0.017 ± 0.014, p = 0.003 ± 0.004 |
+| ROI vs. Random-mask control | +0.0054 vs. +0.0059 (indistinguishable) |
+| External validation — CMMD (N_train=200, N_test=82) | Δcos = +0.009, p = 3.7 × 10⁻⁵ (partial shift) |
+| External validation — MIAS (N_train=45, N_test=23) | p = 0.377 (N_test=23, post-hoc power 7.1%) |
+| Downstream classification (AUC) | 0.705 → 0.700 (unconstrained) / 0.778 → 0.763 (localized) |
 
 ---
 
@@ -99,8 +90,7 @@ We study this using a **frozen DINOv2-small backbone** to steer mammography lesi
 
 ```bibtex
 @article{anon2026localizationgap,
-  title   = {The Localization Gap: Why Representation-Space Control
-             Does Not Produce Spatially Meaningful Edits in Medical Imaging},
+  title   = {The Localization Gap: Structural Limits of Representation-Space Control in Medical Image Synthesis},
   author  = {Anonymous},
   journal = {Medical Image Analysis},
   year    = {2026},
