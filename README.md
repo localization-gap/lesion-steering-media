@@ -5,11 +5,13 @@
   <img src="pipeline.jpg" width="95%" alt="Architecture Model">
 </p>
 
-[![License: MIT](https://shields.io)](https://opensource.org/licenses/MIT)
-[![Python 3.8+](https://shields.io)](https://www.python.org/downloads/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-%23EE4C2C.svg?style=flat&logo=PyTorch&logoColor=white)](https://pytorch.org/)
-[![Paper](https://img.shields.io/badge/Paper-Medical%20Image%20Analysis%20%28Under%20Review%29-green.svg?style=flat-square)](#)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
+[![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/downloads/)
+
+[![PyTorch](https://img.shields.io/badge/PyTorch-%23EE4C2C.svg?style=flat&logo=PyTorch&logoColor=white)](https://pytorch.org/)
+
+[![Paper](https://img.shields.io/badge/Paper-Medical%20Image%20Analysis%20%28Under%20Review%29-green.svg?style=flat-square)](#)
 
 > **Official Code Repository for the paper:**  
 > *"The Localization Gap: Structural Limits of Representation-Space Control in Medical Image Synthesis"*  
